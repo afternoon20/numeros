@@ -9,6 +9,8 @@ https://afternoon20.github.io/numeros/
 ## ファイル構成
 
 ```
+public/
+  favicon.svg              ファビコン（ビルドするとdocs/にそのままコピーされる）
 src/
   main.jsx                 起動処理
   App.jsx                  画面の切り替えと、設定・出題の状態
