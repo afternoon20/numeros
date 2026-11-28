@@ -2,35 +2,9 @@
 
 スペイン語の数字（0〜10000）を練習するWebアプリです。ReactとViteで作っています。
 
-## 動かし方
+## サイトURL
 
-Node.js 20.19以上（または22.12以上）が必要です。
-
-```
-npm install
-npm run build
-```
-
-`docs/index.html`ができるので、ダブルクリックしてブラウザで開きます。JSとCSSはこの1ファイルに埋め込まれているので、サーバーは要りません。
-
-コードを直すときは、次のコマンドを動かしたままにしておくと、保存するたびに`docs/index.html`が作り直されます。ブラウザを再読み込みすれば反映されます。
-
-```
-npm run watch
-```
-
-開発用サーバー（`npm run dev`、`http://localhost:5173/`）でも動かせます。
-
-## 公開する
-
-ビルド結果の`docs/`もリポジトリに含めて、GitHub Pagesで公開します。
-
-1. `npm run build`してから、`docs/index.html`も一緒にコミットしてpushします
-2. GitHubのリポジトリの Settings → Pages で、Source を「Deploy from a branch」、Branch を`main`の`/docs`にします
-
-`https://<ユーザー名>.github.io/<リポジトリ名>/`で公開されます。`vite.config.js`で`base: './'`にしているので、このようなサブフォルダでもそのまま動きます。
-
-コードを直したら、pushの前に`npm run build`し直してください。忘れると、公開されるページは古いままです。
+https://afternoon20.github.io/numeros/
 
 ## ファイル構成
 
