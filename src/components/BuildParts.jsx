@@ -1,4 +1,4 @@
-// 数字を位ごとに分けて「＋」でつないで見せる
+// 数字を位ごとに分けて、縦の足し算のように並べて見せる
 import { Fragment } from 'react'
 import { splitParts, toSpanish } from '../lib/spanish.js'
 
@@ -8,17 +8,18 @@ export default function BuildParts({ n, showTotal = false }) {
     <div className="build">
       {parts.map(([v, t], i) => (
         <Fragment key={v + '-' + i}>
-          {i > 0 && <span className="plus">＋</span>}
-          <span>
-            <i>{v}</i>
-            <b>{t}</b>
-          </span>
+          <span className="op">{i > 0 && '＋'}</span>
+          <span className="num">{v}</span>
+          <span className="es">{t}</span>
         </Fragment>
       ))}
       {showTotal && (
-        <span className="plus">
-          ＝ <b>{toSpanish(n)}</b>
-        </span>
+        <>
+          <span className="line" aria-hidden="true" />
+          <span className="op sum">＝</span>
+          <span className="num sum">{n}</span>
+          <span className="es sum">{toSpanish(n)}</span>
+        </>
       )}
     </div>
   )

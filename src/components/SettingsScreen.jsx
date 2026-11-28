@@ -23,11 +23,13 @@ export default function SettingsScreen({ settings, onChange, onStart }) {
 
   return (
     <main>
-      <h1>スペイン語の数字を練習する</h1>
+      <h1>
+        スペイン語の<wbr />数字を練習する
+      </h1>
       <p className="lead">モードと範囲を選んで始めてください。1回10問です。</p>
 
       <h3>モード</h3>
-      <OptionGroup options={MODE_OPTIONS} value={settings.mode} onChange={set('mode')} />
+      <OptionGroup options={MODE_OPTIONS} value={settings.mode} onChange={set('mode')} wide />
 
       {settings.mode === 'es' && (
         <>

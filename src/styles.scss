@@ -64,6 +64,16 @@ header {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+
+  // スマホ幅では1行に収まるように詰める
+  @media (max-width: 480px) {
+    padding: 12px;
+    gap: 8px;
+
+    .logo small { display: none; }
+    nav button { padding: 8px 12px; }
+    .look { gap: 4px; font-size: 18px; }
+  }
 }
 
 .logo {
@@ -150,7 +160,15 @@ nav {
 // 共通
 main { max-width: $width; margin: auto; padding: 24px 16px 64px; }
 [hidden] { display: none !important; }
-h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+// 日本語の途中で改行しないように、keep-all にして <wbr> の位置だけで折り返す
+h1 {
+  font-size: clamp(22px, 6.4vw, 28px);
+  line-height: 1.2;
+  margin: 0 0 6px;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 h2 { font-size: 20px; margin: 36px 0 10px; padding-top: 16px; border-top: 3px solid var(--ink); }
 h3 { font-size: 15px; color: var(--sub); margin: 22px 0 8px; font-weight: 500; }
 p { margin: 0 0 10px; }
@@ -161,6 +179,9 @@ p { margin: 0 0 10px; }
   display: grid;
   gap: 8px;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+  // モードは見出しが長いので、スマホ幅では1列にする（パソコンでは3つ横に並ぶ）
+  &.wide { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 }
 
 .opt {
@@ -174,7 +195,8 @@ p { margin: 0 0 10px; }
   cursor: pointer;
   min-height: 48px;
 
-  b { display: block; font-weight: 700; white-space: pre-line; }
+  // 日本語の単語の途中で折り返さない（入りきらないときだけ折り返す）
+  b { display: block; font-weight: 700; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; }
   span { font-size: 13px; color: var(--sub); }
   &[aria-pressed=true] { border-color: var(--main); background: var(--main-soft); }
 }
@@ -492,17 +514,12 @@ html:has(.modal[open]) { overflow: hidden; }
   display: flex;
   gap: 10px;
   align-items: baseline;
-  text-align: left;
   background: var(--card);
   border: 2px solid transparent;
   border-radius: 10px;
   padding: 8px 12px;
-  cursor: pointer;
-  color: var(--ink);
-  font: inherit;
   min-height: 44px;
 
-  &:hover { border-color: var(--line); }
   .num { font-weight: 800; min-width: 2.6em; text-align: right; color: var(--main); }
   .es { font-weight: 500; }
   &.irr { border-color: var(--accent); }
@@ -518,23 +535,26 @@ html:has(.modal[open]) { overflow: hidden; }
 
 .x { color: var(--ng); text-decoration: line-through; }
 
+// 組み立て方：記号・数字・つづりの3列で、縦の足し算のように並べる
 .build {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  row-gap: 6px;
+  align-items: baseline;
+  max-width: 460px;
   margin: 10px 0;
+  padding: 12px 16px;
+  background: var(--card);
+  border-radius: 12px;
 
-  span {
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 10px;
-    padding: 6px 12px;
+  .op { padding-right: 8px; color: var(--sub); }
+  .num { padding-right: 14px; font: 800 18px $bitter; text-align: right; color: var(--main); }
+  .es { font-size: 17px; }
 
-    i { font-style: normal; display: block; font-size: 12px; color: var(--sub); }
-    b { font: 700 17px $bitter; }
-  }
-
-  .plus { border: 0; background: none; align-self: center; }
+  // 合計の行の上の線。3列すべてにまたがる1本の線にする
+  // （各セルに線を引くと、文字の大きさの違いで線の高さがずれる）
+  .line { grid-column: 1 / -1; height: 2px; margin: 2px 0; background: var(--ink); }
+  .es.sum { font-weight: 700; }
 }
 
 // 変換ツール
@@ -553,6 +573,9 @@ html:has(.modal[open]) { overflow: hidden; }
     color: var(--ink);
     min-height: 52px;
   }
+
+  // 狭い画面では入力欄のほうを縮めて、ボタンの文字を折り返さない
+  .pbtn { flex: none; }
 }
 
 .convout { font: 700 22px/1.35 $bitter; margin: 10px 0; }
