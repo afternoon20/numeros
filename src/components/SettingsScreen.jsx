@@ -24,7 +24,8 @@ export default function SettingsScreen({ settings, onChange, onStart }) {
   return (
     <main>
       <h1>
-        スペイン語の<wbr />数字を練習する
+        <span className="nb">スペイン語の</span>
+        <span className="nb">数字を練習する</span>
       </h1>
       <p className="lead">モードと範囲を選んで始めてください。1回10問です。</p>
 

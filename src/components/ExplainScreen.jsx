@@ -9,7 +9,8 @@ export default function ExplainScreen({ play }) {
   return (
     <div className="explain">
       <h1 id="explain-title">
-        スペイン語の<wbr />数字のしくみ
+        <span className="nb">スペイン語の</span>
+        <span className="nb">数字のしくみ</span>
       </h1>
       <p className="lead">
         このアプリでは、1と1で終わる数はunoの形（veintiuno、treinta y uno）で扱います。
